@@ -8,9 +8,9 @@ MS thesis project, Integrated BS-MS in Data Science, IISER Thiruvananthapuram (s
 
 | File | What it is |
 |---|---|
-| `thesis_original/thesis_model_original.ipynb` | The thesis model: Embedding → Linformer attention → LayerNorm → average pooling → softmax. Includes the executed 140-epoch training run (final train accuracy 94.8%, validation accuracy 87.6%) and the analysis of predictions on unlabelled scraped reviews. |
+| `thesis_model_original.ipynb` | The thesis model: Embedding → Linformer attention → LayerNorm → average pooling → softmax. Includes the executed 140-epoch training run (final train accuracy 94.8%, validation accuracy 87.6%) and the analysis of predictions on unlabelled scraped reviews. |
 | `linformer_review_classifier.ipynb` | A later variant of the model (padding masks, residual connections, feed-forward block), evaluated with the thesis protocol on 5 random stratified 80/20 splits: average F1 0.922 ± 0.004. This is **not** the architecture described in the thesis. |
-| `revision_2026/fake_review_detection_v2.ipynb` | Post-thesis revision with a corrected evaluation protocol (see below). |
+| `fake_review_detection_v2.ipynb` | Post-thesis revision with a corrected evaluation protocol (see below). |
 
 The datasets are not included. The labelled data is the Kaggle "Fake Reviews Dataset" (`fake reviews dataset.csv`); the unlabelled reviews were scraped separately.
 
