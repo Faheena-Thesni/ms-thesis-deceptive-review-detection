@@ -11,6 +11,7 @@ MS thesis project, Integrated BS-MS in Data Science, IISER Thiruvananthapuram (s
 | `thesis_model_original.ipynb` | The thesis model: Embedding → Linformer attention → LayerNorm → average pooling → softmax. Includes the executed 140-epoch training run (final train accuracy 94.8%, validation accuracy 87.6%) and the analysis of predictions on unlabelled scraped reviews. |
 | `linformer_review_classifier.ipynb` | A later variant of the model (padding masks, residual connections, feed-forward block), evaluated with the thesis protocol on 5 random stratified 80/20 splits: average F1 0.922 ± 0.004. This is **not** the architecture described in the thesis. |
 | `fake_review_detection_v2.ipynb` | Post-thesis revision with a corrected evaluation protocol (see below). |
+| `cnn_linformer_model.ipynb` | The CNN + Linformer architecture described in the thesis report (token + positional embeddings → Conv1D → multi-head Linformer encoder block → dense layers), re-implemented in Dec 2026 because the code originally run for the thesis was not kept. Evaluated with the corrected protocol: stratified 5-fold CV, vocabulary built per training fold, padding masked. |
 
 The datasets are not included. The labelled data is the Kaggle "Fake Reviews Dataset" (`fake reviews dataset.csv`); the unlabelled reviews were scraped separately.
 
@@ -35,6 +36,7 @@ After the thesis I re-checked the evaluation and found several problems. I re-ra
 | TF-IDF + logistic regression | 0.950 ± 0.003 | 0.927 ± 0.020 |
 | Thesis architecture, corrected protocol (`linformer_v1`) | 0.941 ± 0.003 | 0.906 ± 0.042 |
 | Improved Linformer (`linformer_v2`) | 0.950 ± 0.006 | 0.925 ± 0.020 |
+| CNN + Linformer (thesis report architecture, re-implemented) | 0.908 ± 0.005 | – |
 | Frozen MiniLM sentence embeddings + logistic regression | 0.802 ± 0.005 | – |
 
 Observations:
@@ -42,5 +44,6 @@ Observations:
 - The improved model is more robust on unseen categories (e.g. Movies_and_TV: 0.895 vs 0.797 for the thesis architecture).
 - Pretrained sentence embeddings, which capture meaning rather than wording, reach only 0.80. This suggests the signal separating generated from human reviews is mostly lexical and stylistic.
 - The neural models overfit within 1–2 epochs (validation loss rises early); early stopping is essential.
+- The CNN + Linformer model overfits most: training accuracy reaches ~99.8% while validation stays near 90%, with the best epoch between 2 and 5.
 
 These numbers come from the revision and are separate from the results reported in the thesis.
