@@ -14,7 +14,7 @@ MS thesis project, Integrated BS-MS in Data Science, IISER Thiruvananthapuram (s
 
 The datasets are not included. The labelled data is the Kaggle "Fake Reviews Dataset" (`fake reviews dataset.csv`); the unlabelled reviews were scraped separately.
 
-## Post-thesis revision (December 2026)
+## Post-thesis revision 
 
 After the thesis I re-checked the evaluation and found several problems. I re-ran the project with a corrected protocol. 
 
