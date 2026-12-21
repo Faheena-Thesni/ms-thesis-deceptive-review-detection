@@ -16,7 +16,7 @@ The datasets are not included. The labelled data is the Kaggle "Fake Reviews Dat
 
 ## Post-thesis revision (December 2026)
 
-After the thesis I re-checked the evaluation and found several problems. I re-ran the project with a corrected protocol. The revised code was written with AI assistance; I reviewed the changes and ran all experiments.
+After the thesis I re-checked the evaluation and found several problems. I re-ran the project with a corrected protocol. 
 
 | Issue in the thesis code | Fix in the revision |
 |---|---|
